@@ -1,0 +1,557 @@
+/* ============================================
+   Layout Container
+   ============================================ */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.layout__content {
+  flex: 1;
+  margin-left: 280px;
+  padding: 2rem;
+  transition: margin-left 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* When sidebar is collapsed, content expands */
+.sidebar--collapsed ~ .layout__content {
+  margin-left: 80px;
+}
+
+/* ============================================
+   Sidebar Component - Enhanced Professional Design
+   ============================================ */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.sidebar--collapsed {
+  width: 80px;
+}
+
+/* ============================================
+   Toggle Button - Enhanced
+   ============================================ */
+
+.sidebar__toggle {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.5rem;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 24px;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar--collapsed .sidebar__toggle {
+  right: 50%;
+  transform: translateX(50%);
+}
+
+.sidebar__toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.sidebar--collapsed .sidebar__toggle:hover {
+  transform: translateX(50%) scale(1.05);
+}
+
+/* ============================================
+   Logo Section - Enhanced
+   ============================================ */
+
+.sidebar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0 1.5rem;
+  margin-top: 5rem;
+  margin-bottom: 2.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar--collapsed .sidebar__logo {
+  padding: 0;
+  justify-content: center;
+}
+
+.sidebar__logo-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #667eea 0%, #4299e1 100%);
+  border-radius: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  position: relative;
+}
+
+.sidebar__logo-icon::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 0.625rem;
+  padding: 2px;
+  background: linear-gradient(135deg, #667eea, #4299e1);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.3;
+}
+
+.sidebar__logo-text {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--sidebar-text-hover);
+  letter-spacing: -0.02em;
+  opacity: 1;
+  transition: opacity 200ms ease-in-out;
+}
+
+.sidebar--collapsed .sidebar__logo-text {
+  opacity: 0;
+  width: 0;
+}
+
+/* ============================================
+   Navigation Section - Enhanced
+   ============================================ */
+
+.sidebar__nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.sidebar--collapsed .sidebar__nav {
+  padding: 0 0.75rem;
+}
+
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.625rem;
+  color: var(--sidebar-text);
+  background: transparent;
+  transition: all 200ms ease-in-out;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar--collapsed .sidebar__item {
+  justify-content: center;
+  padding: 0.875rem 0.75rem;
+}
+
+.sidebar__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: linear-gradient(180deg, #667eea 0%, #4299e1 100%);
+  border-radius: 0 0.25rem 0.25rem 0;
+  transition: height 200ms ease-in-out;
+}
+
+.sidebar__item:hover {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-text-hover);
+  transform: translateX(4px);
+}
+
+.sidebar--collapsed .sidebar__item:hover {
+  transform: translateX(0) scale(1.05);
+}
+
+.sidebar__item--active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-text-hover);
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+}
+
+.sidebar__item--active::before {
+  height: 70%;
+}
+
+.sidebar__item-icon {
+  font-size: 1.375rem;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease-in-out;
+}
+
+.sidebar__item:hover .sidebar__item-icon {
+  transform: scale(1.1);
+}
+
+.sidebar__item-label {
+  font-size: 0.938rem;
+  font-weight: 500;
+  opacity: 1;
+  transition: opacity 200ms ease-in-out;
+  flex: 1;
+  letter-spacing: -0.01em;
+}
+
+.sidebar--collapsed .sidebar__item-label {
+  opacity: 0;
+  width: 0;
+}
+
+.sidebar__item-badge {
+  background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  min-width: 20px;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 200ms ease-in-out;
+  box-shadow: 0 2px 8px rgba(245, 101, 101, 0.4);
+}
+
+.sidebar--collapsed .sidebar__item-badge {
+  opacity: 0;
+  width: 0;
+  padding: 0;
+}
+
+/* ============================================
+   Floating Rocket Illustration - Bottom of Sidebar
+   ============================================ */
+
+.sidebar__rocket-illustration {
+  width: 100%;
+  height: 200px;
+  margin-top: auto;
+  padding: 1.5rem 1.5rem 2rem 1.5rem;
+  position: relative;
+  opacity: 0.9;
+  transition: opacity 300ms ease-in-out;
+}
+
+.sidebar__rocket-illustration:hover {
+  opacity: 1;
+}
+
+.sidebar--collapsed .sidebar__rocket-illustration {
+  padding: 1rem 0.75rem 2rem 0.75rem;
+  height: 160px;
+}
+
+.sidebar__rocket-illustration svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Rocket animation */
+@keyframes rocketFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.rocket {
+  animation: rocketFloat 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Fire flicker animation */
+@keyframes fireFlicker {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleY(0.9);
+  }
+}
+
+.fire {
+  animation: fireFlicker 0.3s ease-in-out infinite;
+}
+
+/* Stars twinkle animation */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+.star-1 {
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+
+.star-2 {
+  animation: starTwinkle 2.5s ease-in-out infinite 0.5s;
+}
+
+.star-3 {
+  animation: starTwinkle 3s ease-in-out infinite 1s;
+}
+
+.star-4 {
+  animation: starTwinkle 2.2s ease-in-out infinite 1.5s;
+}
+
+/* Clouds drift */
+@keyframes cloudDrift {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+}
+
+.clouds {
+  animation: cloudDrift 4s ease-in-out infinite;
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+
+.sidebar__nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar__nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar__nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+.sidebar__nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================
+   Mobile Bottom Navigation (YouTube Studio Style)
+   ============================================ */
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  z-index: 1000;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-nav__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+  color: var(--text-secondary);
+  padding: 8px 4px;
+  position: relative;
+}
+
+.mobile-nav__item--active {
+  color: var(--accent-primary);
+}
+
+.mobile-nav__item--active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 3px;
+  background: var(--accent-primary);
+  border-radius: 0 0 3px 3px;
+}
+
+.mobile-nav__icon {
+  font-size: 22px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav__badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  background: var(--accent-danger);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 9999px;
+  min-width: 16px;
+  text-align: center;
+  line-height: 1;
+}
+
+.mobile-nav__label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+/* Mobile devices - Show bottom nav, hide sidebar */
+@media (max-width: 768px) {
+  /* Hide desktop sidebar */
+  .sidebar {
+    display: none;
+  }
+
+  /* Show mobile bottom navigation */
+  .mobile-nav {
+    display: flex;
+  }
+
+  /* Adjust content for mobile */
+  .layout__content {
+    margin-left: 0;
+    padding: 1rem;
+    padding-bottom: 80px; /* Space for bottom nav */
+  }
+}
+
+/* Tablet - Keep sidebar but make it collapsible */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .mobile-nav {
+    display: none;
+  }
+
+  .layout__content {
+    margin-left: 280px;
+    padding: 1.75rem;
+  }
+
+  .sidebar--collapsed ~ .layout__content {
+    margin-left: 80px;
+  }
+}
+
+/* Desktop - Normal sidebar */
+@media (min-width: 1025px) {
+  .mobile-nav {
+    display: none;
+  }
+
+  .layout__content {
+    margin-left: 280px;
+  }
+
+  .sidebar--collapsed ~ .layout__content {
+    margin-left: 80px;
+  }
+}
+
+/* ============================================
+   Accessibility Enhancements
+   ============================================ */
+
+.sidebar__item:focus-visible,
+.sidebar__toggle:focus-visible,
+.mobile-nav__item:focus-visible {
+  outline: 2px solid #4299e1;
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar__item,
+  .sidebar__toggle,
+  .mobile-nav__item,
+  .rocket,
+  .fire,
+  .stars,
+  .clouds,
+  .sidebar__rocket-illustration {
+    animation: none;
+    transition: none;
+  }
+}

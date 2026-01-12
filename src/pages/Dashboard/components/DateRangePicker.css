@@ -1,0 +1,196 @@
+
+.date-range-picker {
+  position: relative;
+}
+
+.date-range-picker__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.date-range-picker__trigger:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.date-range-picker__trigger svg {
+  font-size: 16px;
+  color: var(--accent-primary);
+}
+
+.date-range-picker__popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: var(--z-dropdown);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-lg);
+  min-width: 320px;
+  animation: slideInDown 0.2s ease;
+}
+
+/* ============================================
+   Calendar
+   ============================================ */
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.calendar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.calendar__title {
+  font-size: var(--font-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.calendar__nav {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 20px;
+}
+
+.calendar__nav:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+
+.calendar__weekday {
+  text-align: center;
+  font-size: var(--font-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-tertiary);
+  padding: var(--space-xs);
+}
+
+.calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm);
+  color: var(--text-primary);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.calendar-day--empty {
+  pointer-events: none;
+}
+
+.calendar-day:not(.calendar-day--empty):hover {
+  background-color: var(--bg-hover);
+  transform: scale(1.1);
+}
+
+.calendar-day--in-range {
+  background-color: rgba(74, 144, 226, 0.1);
+}
+
+.calendar-day--start,
+.calendar-day--end {
+  background-color: var(--accent-primary);
+  color: white;
+  font-weight: var(--font-weight-semibold);
+}
+
+.calendar-day--start:hover,
+.calendar-day--end:hover {
+  background-color: var(--accent-info);
+  transform: scale(1.1);
+}
+
+.calendar__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-light);
+}
+
+.calendar__clear {
+  padding: var(--space-xs) var(--space-md);
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.calendar__clear:hover {
+  background-color: var(--accent-danger);
+  border-color: var(--accent-danger);
+  color: white;
+}
+
+.calendar__hint {
+  font-size: var(--font-xs);
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 640px) {
+  .date-range-picker__popup {
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 280px;
+  }
+
+  .date-range-picker__trigger span {
+    display: none;
+  }
+}

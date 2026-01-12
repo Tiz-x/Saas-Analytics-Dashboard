@@ -1,0 +1,853 @@
+/* ============================================
+   Schedule Page
+   ============================================ */
+
+.schedule-page {
+  animation: fadeIn 0.4s ease;
+}
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.schedule-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.view-toggle {
+  display: flex;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 4px;
+}
+
+.view-toggle-btn {
+  padding: var(--space-xs) var(--space-md);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.view-toggle-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.view-toggle-btn.active {
+  background-color: var(--accent-primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-info);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================
+   Schedule Layout
+   ============================================ */
+
+.schedule-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--space-xl);
+}
+
+/* ============================================
+   Calendar Section
+   ============================================ */
+
+.schedule-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.calendar-card,
+.tasks-card,
+.timeline-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.calendar-card:hover,
+.tasks-card:hover,
+.timeline-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.calendar-header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.calendar-title {
+  font-size: var(--font-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.today-btn {
+  padding: 2px var(--space-sm);
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.today-btn:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.calendar-nav {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.calendar-nav:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day-name {
+  text-align: center;
+  font-size: var(--font-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-tertiary);
+  padding: var(--space-sm) 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-tertiary);
+}
+
+.calendar-day:not(.empty):hover {
+  background-color: var(--bg-hover);
+  transform: scale(1.05);
+}
+
+.calendar-day.empty {
+  background-color: transparent;
+  cursor: default;
+}
+
+.calendar-day.today {
+  background-color: var(--accent-primary);
+  color: white;
+  font-weight: var(--font-weight-bold);
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+.calendar-day.selected {
+  background-color: var(--accent-info);
+  color: white;
+  font-weight: var(--font-weight-bold);
+  box-shadow: 0 0 0 2px rgba(91, 141, 238, 0.3);
+}
+
+.calendar-day.today.selected {
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.4);
+  transform: scale(1.05);
+}
+
+.day-number {
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.calendar-day.today .day-number,
+.calendar-day.selected .day-number {
+  color: white;
+}
+
+.event-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-primary);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 6px;
+}
+
+.calendar-day.today .event-dot,
+.calendar-day.selected .event-dot {
+  background-color: white;
+}
+
+/* ============================================
+   Tasks Section
+   ============================================ */
+
+.tasks-title {
+  font-size: var(--font-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-lg);
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.task-item:hover {
+  background-color: var(--bg-hover);
+  transform: translateX(4px);
+}
+
+.task-item.completed {
+  opacity: 0.6;
+}
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: var(--accent-primary);
+}
+
+.task-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+}
+
+.task-due {
+  font-size: var(--font-xs);
+  color: var(--text-tertiary);
+}
+
+.task-priority {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================
+   Timeline Section
+   ============================================ */
+
+.timeline-card {
+  height: fit-content;
+  min-height: 600px;
+}
+
+.timeline-card.week-view {
+  min-height: 800px;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+
+.timeline-header h3 {
+  font-size: var(--font-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.event-count {
+  font-size: var(--font-sm);
+  color: var(--text-tertiary);
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+}
+
+.week-navigation {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.week-nav-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.week-nav-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.week-range {
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  min-width: 150px;
+  text-align: center;
+}
+
+/* ============================================
+   Week View Grid
+   ============================================ */
+
+.week-grid {
+  display: grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+  gap: 1px;
+  background-color: var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.week-time-column,
+.week-day-column {
+  background-color: var(--bg-secondary);
+}
+
+.week-day-header {
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-tertiary);
+  border-bottom: 2px solid var(--border-light);
+  gap: 4px;
+  transition: all var(--transition-fast);
+}
+
+.week-day-header.today {
+  background-color: var(--accent-primary);
+  color: white;
+}
+
+.week-day-name {
+  font-size: var(--font-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-tertiary);
+}
+
+.week-day-header.today .week-day-name {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.week-day-date {
+  font-size: var(--font-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.week-day-header.today .week-day-date {
+  color: white;
+}
+
+.week-time-slot {
+  height: 60px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.week-time-label {
+  font-size: var(--font-xs);
+  color: var(--text-tertiary);
+  font-weight: var(--font-weight-medium);
+}
+
+.week-day-events {
+  position: relative;
+  min-height: 720px; /* 12 hours * 60px */
+}
+
+.week-hour-slot {
+  height: 60px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color var(--transition-fast);
+}
+
+.week-hour-slot:hover {
+  background-color: var(--bg-hover);
+}
+
+.week-events-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px;
+}
+
+.week-event-item {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  padding: var(--space-xs);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: fadeIn 0.3s ease;
+}
+
+.week-event-item:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+
+.week-event-time {
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.week-event-title {
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.week-event-attendees {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: auto;
+}
+
+.week-event-attendees svg {
+  opacity: 0.7;
+}
+
+/* ============================================
+   Day View (Original Timeline)
+   ============================================ */
+
+.timeline-content {
+  position: relative;
+}
+
+.time-slots {
+  display: flex;
+  flex-direction: column;
+}
+
+.time-slot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  height: 80px;
+  position: relative;
+}
+
+.time-label {
+  font-size: var(--font-xs);
+  color: var(--text-tertiary);
+  font-weight: var(--font-weight-medium);
+  width: 50px;
+  flex-shrink: 0;
+}
+
+.time-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-light);
+}
+
+.events-container {
+  position: absolute;
+  top: 0;
+  left: 65px;
+  right: 0;
+}
+
+.event-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  animation: slideInRight 0.4s ease backwards;
+  min-height: 70px;
+}
+
+.event-item:nth-child(1) { animation-delay: 0.1s; }
+.event-item:nth-child(2) { animation-delay: 0.2s; }
+.event-item:nth-child(3) { animation-delay: 0.3s; }
+.event-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.event-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-md);
+}
+
+.event-time {
+  font-size: var(--font-xs);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.event-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.event-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.event-title {
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.event-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}
+
+.event-attendees {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.event-attendees svg {
+  opacity: 0.7;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1280px) {
+  .schedule-layout {
+    grid-template-columns: 320px 1fr;
+  }
+  
+  .week-grid {
+    grid-template-columns: 50px repeat(7, 1fr);
+  }
+  
+  .week-event-title {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .schedule-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-calendar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+  
+  .week-grid {
+    grid-template-columns: 45px repeat(7, 1fr);
+  }
+  
+  .week-day-header {
+    height: 50px;
+  }
+  
+  .week-day-date {
+    font-size: var(--font-base);
+  }
+  
+  .week-hour-slot {
+    height: 50px;
+  }
+  
+  .week-day-events {
+    min-height: 600px; /* 12 hours * 50px */
+  }
+}
+
+@media (max-width: 768px) {
+  .schedule-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .schedule-actions {
+    justify-content: space-between;
+  }
+
+  .schedule-calendar {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-card,
+  .tasks-card,
+  .timeline-card {
+    padding: var(--space-lg);
+  }
+
+  .time-label {
+    width: 40px;
+  }
+
+  .events-container {
+    left: 55px;
+  }
+
+  .event-item {
+    padding: var(--space-sm);
+  }
+  
+  /* Week view mobile adjustments */
+  .week-grid {
+    grid-template-columns: 40px repeat(7, 1fr);
+    font-size: 10px;
+  }
+  
+  .week-day-header {
+    height: 45px;
+  }
+  
+  .week-day-name {
+    font-size: 9px;
+  }
+  
+  .week-day-date {
+    font-size: var(--font-sm);
+  }
+  
+  .week-event-title {
+    font-size: 9px;
+  }
+  
+  .week-event-time {
+    font-size: 8px;
+  }
+  
+  .week-time-label {
+    font-size: 9px;
+  }
+  
+  .week-navigation {
+    gap: var(--space-sm);
+  }
+  
+  .week-range {
+    font-size: var(--font-xs);
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-grid {
+    gap: 2px;
+  }
+
+  .calendar-day {
+    border-radius: var(--radius-sm);
+  }
+
+  .day-number {
+    font-size: 11px;
+  }
+
+  .calendar-day-name {
+    font-size: 10px;
+  }
+
+  .btn-primary span {
+    display: none;
+  }
+  
+  /* Hide week view on very small screens, show message instead */
+  .week-view .week-grid {
+    display: none;
+  }
+  
+  .week-view::after {
+    content: "Week view is best viewed on larger screens. Please rotate your device or use a desktop browser for the full experience.";
+    display: block;
+    padding: var(--space-xl);
+    text-align: center;
+    color: var(--text-secondary);
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-sm);
+  }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
